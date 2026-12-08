@@ -219,6 +219,8 @@ html.lenis,html.lenis body{height:auto}
 .feat-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
 .feat-media .main{grid-column:1/-1}
 .feat-media video,.feat-media img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;background:var(--ink-2);border:1px solid var(--hair)}
+.feat-media.noise{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.feat-media.noise img,.feat-media.noise video{aspect-ratio:1000/1414;height:auto;object-fit:cover}
 .feat-media.posters{grid-template-columns:2fr repeat(3,minmax(0,1fr))}
 .feat-media.posters .main{grid-column:1;grid-row:1/3;position:relative}
 .feat-media.posters img{aspect-ratio:auto}
@@ -651,7 +653,7 @@ html.lenis,html.lenis body{height:auto}
 
 
 <section class="toc-band" aria-label="목차">
-  <a href="#index"><i>01</i><b>대표 작업</b><span>FRAME DROP · 디어앤드 · 밴드 공연 포스터</span></a>
+  <a href="#index"><i>01</i><b>대표 작업</b><span>FRAME DROP · 디어앤드 · NOISE 게임 포스터</span></a>
   <a href="#more"><i>02</i><b>전체 작업</b><span>11개 · 분야별로 보기</span></a>
   <a href="#contact"><i>03</i><b>연락처</b><span>Contact</span></a>
 </section>
@@ -707,19 +709,20 @@ html.lenis,html.lenis body{height:auto}
   <article class="feat" data-cat="graphic">
     <div class="feat-text">
       <p class="feat-no">03</p>
-      <h3>밴드 공연 포스터</h3>
-      <p class="ctx">청담사거리밴드 공연 포스터 7종 · 개인 작업</p>
-      <p class="sum">하나의 공연, 일곱 가지 무드.</p>
-      <p class="desc">AI로 공연 컨셉에 맞는 이미지를 만들고, 타이포그래피와 그레인, 색을 후작업으로 다듬어 7종의 시리즈로 완성했습니다. 같은 공연 정보를 서로 다른 무드로 전달하는 방법에 집중했습니다.</p>
+      <h3>NOISE 게임 포스터</h3>
+      <p class="ctx">가상 게임 키 비주얼 · 포스터 1종 + 5초 모션 · 개인 작업</p>
+      <p class="sum">형광 그래피티로 완성한 게임의 첫인상.</p>
+      <p class="desc">가상의 게임 NOISE를 위한 키 비주얼 포스터입니다. AI로 만든 이미지를 후작업으로 다듬어 형광색 그래피티 무드를 완성하고, 같은 비주얼을 5초 모션 버전으로도 만들었습니다. 세계관과 캐릭터를 정리한 기획서까지 함께 제작했습니다.</p>
       <dl class="split">
-        <div><dt>역할</dt><dd>기획, 타이포그래피, 그래픽 후작업, 목업</dd></div>
-        <div><dt class="ai">AI</dt><dd>컨셉 이미지 생성 (Gemini, ChatGPT)</dd></div>
+        <div><dt>역할</dt><dd>컨셉 기획, 키 비주얼, 타이포그래피, 후작업, 모션</dd></div>
+        <div><dt class="ai">AI</dt><dd>이미지 생성 (Gemini, ChatGPT), 모션 생성 (Gemini 영상)</dd></div>
       </dl>
-      <div class="tags"><span class="ai">Gemini</span><span class="ai">ChatGPT</span></div>
-      <button class="more-btn" type="button" data-detail="band">자세히 보기</button>
+      <div class="tags"><span class="ai">Gemini</span><span class="ai">ChatGPT</span><span class="ai">Gemini 영상</span></div>
+      <button class="more-btn" type="button" data-detail="noise">자세히 보기</button>
     </div>
-    <div class="feat-media posters" id="posters">
-      <div class="main"><img id="posterMain" src="assets/band-1.webp" alt="밴드 공연 포스터 1번" width="640" height="900"></div>
+    <div class="feat-media noise">
+      <img src="assets/noise-poster.webp" alt="NOISE 게임 포스터" loading="lazy" width="1000" height="1414">
+      <video src="assets/noise_motion.mp4" poster="assets/noise-poster.webp" muted loop playsinline preload="metadata" aria-label="NOISE 포스터 모션 버전"></video>
     </div>
   </article>
 
@@ -733,14 +736,14 @@ html.lenis,html.lenis body{height:auto}
       <h4>FRAME DROP 브랜드필름</h4><p>스톱모션과 콜라주로 엮은 스트릿 브랜드 필름</p><div class="tags"><span class="ai">Claude</span><span class="ai">Higgsfield</span><span class="ai">Suno</span></div></article>
     <article class="more-item is-feat" data-cat="uxui"><button class="thumb thumb-btn" type="button" data-detail="dear" aria-label="상세 보기"><img src="assets/w2-dear.webp" alt="" loading="lazy"><span class="badge">대표</span></button>
       <h4>디어앤드 UX/UI 프로젝트</h4><p>사후 대비부터 추모까지 잇는 웰다잉 서비스 앱</p><div class="tags"><span class="ai">Gemini</span><span class="ai">ChatGPT</span></div></article>
-    <article class="more-item is-feat" data-cat="graphic"><button class="thumb thumb-btn" type="button" data-detail="band" aria-label="상세 보기"><img src="assets/w-band.webp" alt="" loading="lazy"><span class="badge">대표</span></button>
-      <h4>밴드 공연 포스터</h4><p>하나의 공연을 일곱 가지 무드로 풀어낸 포스터 시리즈</p><div class="tags"><span class="ai">Gemini</span><span class="ai">ChatGPT</span></div></article>
+    <article class="more-item is-feat" data-cat="graphic"><button class="thumb thumb-btn" type="button" data-detail="noise" aria-label="상세 보기"><img src="assets/w-noise.webp" alt="" loading="lazy"><video src="assets/noise_motion.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="badge">대표</span></button>
+      <h4>NOISE 게임 포스터</h4><p>포스터 이미지와 5초 모션 버전</p><div class="tags"><span class="ai">Gemini</span><span class="ai">ChatGPT</span><span class="ai">Gemini 영상</span></div></article>
     <article class="more-item" data-cat="brand"><button class="thumb thumb-btn" type="button" data-detail="kyirl" aria-label="상세 보기"><img src="assets/w2-kyirl.webp" alt="" loading="lazy"><video src="assets/kyirl.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></button>
       <h4>결 / Kyirl 브랜드 모션그래픽</h4><p>한국 전통 패턴과 장신구를 담은 공예 라이프스타일 브랜드</p><div class="tags"><span class="ai">Claude Opus</span></div></article>
     <article class="more-item" data-cat="brand"><button class="thumb thumb-btn" type="button" data-detail="frank" aria-label="상세 보기"><img src="assets/w2-frank.webp" alt="" loading="lazy"><video src="assets/frankburger.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></button>
       <h4>프랭크버거 홍보영상</h4><p>필름 속 이미지를 AI로 만든 세로형 광고</p><div class="tags"><span class="award">공모전 영상부문 4등</span><span class="ai">ChatGPT</span></div></article>
-    <article class="more-item" data-cat="graphic"><button class="thumb thumb-btn" type="button" data-detail="noise" aria-label="상세 보기"><img src="assets/w-noise.webp" alt="" loading="lazy"><video src="assets/noise_motion.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></button>
-      <h4>NOISE 게임 포스터</h4><p>포스터 이미지와 5초 모션 버전</p><div class="tags"><span class="ai">Gemini</span><span class="ai">ChatGPT</span><span class="ai">Gemini 영상</span></div></article>
+    <article class="more-item" data-cat="graphic"><button class="thumb thumb-btn" type="button" data-detail="band" aria-label="상세 보기"><img src="assets/w-band.webp" alt="" loading="lazy"></button>
+      <h4>밴드 공연 포스터</h4><p>하나의 공연을 일곱 가지 무드로 풀어낸 포스터 시리즈</p><div class="tags"><span class="ai">Gemini</span><span class="ai">ChatGPT</span></div></article>
     <article class="more-item" data-cat="graphic"><button class="thumb thumb-btn" type="button" data-detail="rewind" aria-label="밴드 공연 포스터 2 6종 보기"><img src="assets/w-rewind.webp" alt="" loading="lazy"></button>
       <h4>밴드 공연 포스터 2</h4><p>RE:WIND CONCERT · 카세트테이프 컨셉 포스터 6종 · 2026.10</p><div class="tags"><span class="ai">ChatGPT</span><span class="ai">Midjourney</span></div></article>
     <article class="more-item" data-cat="toon"><button class="thumb thumb-btn" type="button" data-detail="toon" aria-label="상세 보기"><img src="assets/w-toon.webp" alt="" loading="lazy"></button>
@@ -864,19 +867,6 @@ const ATLAS_CATS = 'bbbbbbbbbbbbggggggggggggttttttttttttmmmmmmmmmmmmmmuuuuuuuuuu
 const CODE = {b:0, g:1, t:2, m:3, u:4};
 const countOf = id => [...ITEMS()].filter(w => w.dataset.cat === id).length;
 
-/* poster series: one large + six thumbnails */
-const posters = $('#posters'), posterMain = $('#posterMain');
-let mainIdx = 1;
-for (let i = 2; i <= 7; i++){
-  const b = document.createElement('button'); b.type = 'button'; b.dataset.i = i; b.setAttribute('aria-label', `포스터 ${i}번 크게 보기`);
-  b.innerHTML = `<img src="assets/band-${i}.webp" alt="" loading="lazy" width="640" height="900">`;
-  b.addEventListener('click', () => {
-    const j = +b.dataset.i;
-    b.dataset.i = mainIdx; b.setAttribute('aria-label', `포스터 ${mainIdx}번 크게 보기`); b.querySelector('img').src = `assets/band-${mainIdx}.webp`;
-    mainIdx = j; posterMain.src = `assets/band-${j}.webp`; posterMain.alt = `밴드 공연 포스터 ${j}번`;
-  });
-  posters.appendChild(b);
-}
 /* featured videos play only while visible; more-work videos play on hover */
 const vio = new IntersectionObserver(es => es.forEach(e => { if (RM) return; e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), {threshold:.25});
 document.querySelectorAll('.feat video').forEach(v => vio.observe(v));
@@ -891,7 +881,7 @@ document.querySelectorAll('.more-item').forEach(m => {
 const NODES = [
   {k:'framedrop', t:'FRAME DROP 브랜드필름', sub:'영상 · Claude · Higgsfield · Suno', img:'w2-framedrop'},
   {k:'dear', t:'디어앤드 UX/UI 프로젝트', sub:'UX/UI · 2025.06 – 2026.06', img:'w2-dear'},
-  {k:'band', t:'밴드 공연 포스터', sub:'그래픽 · 7종 시리즈', img:'w-band'},
+  {k:'noise', t:'NOISE 게임 포스터', sub:'그래픽 · 포스터 + 모션', img:'w-noise'},
   {k:'contact', t:'연락처', sub:'godanji0910@gmail.com', img:null},
 ];
 const bay = $('#bay');
