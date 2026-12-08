@@ -473,16 +473,6 @@ html.lenis,html.lenis body{height:auto}
 .quick .deco,.quick .burst,.quick .dline,.quick .neuron,.quick .annot,.quick .thumb .sq{display:none}
 
 /* ---------- case-study opening transition ---------- */
-.d-trans{position:absolute;inset:0;z-index:10;pointer-events:none;overflow:hidden}
-.d-trans .tsq{position:absolute;opacity:.72;mix-blend-mode:screen}
-:root[data-theme="light"] .d-trans .tsq{mix-blend-mode:multiply}
-.d-trans svg{position:absolute;inset:0;width:100%;height:100%}
-.d-trans line{stroke:var(--bone);stroke-width:1}
-.d-trans circle{fill:var(--bone)}
-.d-trans .tlb{position:absolute;transform:translate(-50%,-50%);padding:3px 8px;border:1px solid var(--bone);background:var(--glass);color:var(--bone);font-family:var(--f-mono);font-size:11px;white-space:nowrap}
-.d-trans .tlb.hub{color:var(--signal);border-color:var(--signal)}
-#detail .d-bar,#detail .d-body{transition:opacity .45s ease}
-#detail.entering .d-bar,#detail.entering .d-body{opacity:0}
 
 /* ---------- hero right column ---------- */
 .side{position:relative;z-index:5;display:flex;flex-direction:column;gap:clamp(14px,2.4svh,26px);min-width:0;padding-block:16px}
@@ -514,7 +504,7 @@ html.lenis,html.lenis body{height:auto}
 
 /* ---------- detail: popup ---------- */
 #detail{position:fixed;inset:0;margin:auto;width:min(1280px,calc(100vw - 48px));max-width:none;height:calc(100svh - 48px);max-height:none;padding:0;border:1px solid var(--hair);border-radius:10px;background:var(--ink);color:var(--bone);box-shadow:0 40px 120px rgba(0,0,0,.5)}
-#detail[open]{animation:popIn .45s cubic-bezier(.2,.9,.25,1)}
+#detail[open]{animation:popIn .25s cubic-bezier(.2,.9,.25,1)}
 #detail.closing{animation:popOut .26s ease-in forwards}
 #detail[open]::backdrop{animation:fadeIn .3s ease}
 @keyframes popIn{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
@@ -1001,43 +991,7 @@ function openDetail(key){
   $('#dTitle').textContent = d.title; $('#dBody').innerHTML = d.html; dlg.scrollTop = 0;
   if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
   document.documentElement.style.overflow = 'hidden'; window.__lenis?.stop();
-  detailTransition(d.title);
   const cur = $('#cursor'); if (cur) dlg.appendChild(cur);
-}
-/* opening a work: colour squares flood the screen while a data network of the project's facts
-   draws across them, then both clear away to reveal the case study */
-let transTimer = null;
-function detailTransition(title){
-  if (RM || document.body.classList.contains('quick')) return;
-  dlg.querySelector('.d-trans')?.remove(); clearTimeout(transTimer);
-  const W = dlg.clientWidth || innerWidth, H = dlg.clientHeight || innerHeight;
-  const facts = [title];
-  dlg.querySelectorAll('.d-meta dd').forEach(dd => dd.textContent.split(/,|·|\(|\)/).map(x => x.trim()).filter(x => x && x.length <= 20).forEach(x => facts.push(x)));
-  const labels = [...new Set(facts)].slice(0, 7);
-  const cols = 6, rows = 4, sq = [];
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++){
-    if (Math.random() < .4) continue;
-    const size = Math.min(W, H) * (.06 + Math.random() * .13);
-    sq.push({x: (.1 + .8 * (c + .2 + Math.random() * .6) / cols) * W, y: (.12 + .76 * (r + .2 + Math.random() * .6) / rows) * H, s: size, col: 1 + (Math.random() * 5 | 0)});
-  }
-  for (let i = sq.length - 1; i > 0; i--){ const j = Math.random() * (i + 1) | 0; [sq[i], sq[j]] = [sq[j], sq[i]]; }
-  const hub = {x: W / 2, y: H / 2}, pts = sq.slice(0, labels.length);
-  let lines = '', dots = '';
-  pts.forEach((q, i) => { const nx = pts[(i + 1) % pts.length]; lines += `<line x1="${hub.x}" y1="${hub.y}" x2="${q.x}" y2="${q.y}"/><line x1="${q.x}" y1="${q.y}" x2="${nx.x}" y2="${nx.y}"/>`; dots += `<circle cx="${q.x}" cy="${q.y}" r="3"/>`; });
-  const el = document.createElement('div'); el.className = 'd-trans'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = sq.map(q => `<span class="tsq" style="left:${q.x}px;top:${q.y}px;width:${q.s}px;height:${q.s}px;background:var(--n${q.col})"></span>`).join('')
-    + `<svg viewBox="0 0 ${W} ${H}">${lines}${dots}<circle cx="${hub.x}" cy="${hub.y}" r="4"/></svg>`
-    + pts.map((q, i) => `<span class="tlb" style="left:${q.x}px;top:${q.y}px">${labels[i].replace(/</g, '&lt;')}</span>`).join('')
-    + `<span class="tlb hub" style="left:${hub.x}px;top:${hub.y}px">opening · ${(Math.random() * 99).toFixed(2)}</span>`;
-  dlg.appendChild(el); dlg.classList.add('entering');
-  el.querySelectorAll('.tsq').forEach((q, i) => q.animate([{transform:'translate(-50%,-50%) scale(0)'}, {transform:'translate(-50%,-50%) scale(1)'}], {duration:380, delay:i * 18, easing:'cubic-bezier(.3,1.4,.5,1)', fill:'both'}));
-  el.querySelectorAll('line').forEach((l, i) => { const L = Math.hypot(l.x2.baseVal.value - l.x1.baseVal.value, l.y2.baseVal.value - l.y1.baseVal.value); l.style.strokeDasharray = L; l.animate([{strokeDashoffset:L}, {strokeDashoffset:0}], {duration:420, delay:160 + i * 25, easing:'ease-out', fill:'both'}); });
-  el.querySelectorAll('.tlb').forEach((t, i) => t.animate([{opacity:0}, {opacity:1}], {duration:220, delay:300 + i * 40, fill:'both'}));
-  transTimer = setTimeout(() => {
-    dlg.classList.remove('entering');
-    el.querySelectorAll('.tsq').forEach((q, i) => q.animate([{transform:'translate(-50%,-50%) scale(1)', opacity:1}, {transform:'translate(-50%,-50%) scale(0)', opacity:0}], {duration:380, delay:i * 14, easing:'ease-in', fill:'both'}));
-    el.animate([{opacity:1}, {opacity:0}], {duration:420, delay:220, fill:'both'}).onfinish = () => el.remove();
-  }, 760);
 }
 function closeDetail(){
   if (!dlg.open || dlg.classList.contains('closing')) return;
